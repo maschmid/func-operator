@@ -195,15 +195,19 @@ cd "${WORK_DIR}"
 cd config/combined/source-objectbucket && ${KUSTOMIZE} edit set image "source-objectbucket-adapter=${OBJECTBUCKETSOURCE_ADAPTER_IMAGE}"
 cd "${WORK_DIR}"
 
-# Set the console plugin image in the manager patch files (both copies)
+# Set the console plugin image and func binary source in the manager patch files (both copies)
 MANAGER_PATCH="config/openshift/manager_patch.yaml"
 MANIFESTS_MANAGER_PATCH="config/openshift/manifests/manager_patch.yaml"
 
 yq eval -i "
+  (.spec.template.spec.containers[] | select(.name == \"manager\") | .env) |=
+    (map(select(.name != \"FUNC_BINARY_SOURCE\")) + [{\"name\": \"FUNC_BINARY_SOURCE\", \"value\": \"https://mirror.openshift.com/pub/cgw/serverless-functions/${VERSION}/func-linux-amd64.tar.gz\"}]) |
   (.spec.template.spec.containers[] | select(.name == \"manager\") | .env[] | select(.name == \"CONSOLE_PLUGIN_IMAGE\") | .value) = \"${CONSOLE_PLUGIN_IMAGE}\"
 " "${MANAGER_PATCH}"
 
 yq eval -i "
+  (.spec.template.spec.containers[] | select(.name == \"manager\") | .env) |=
+    (map(select(.name != \"FUNC_BINARY_SOURCE\")) + [{\"name\": \"FUNC_BINARY_SOURCE\", \"value\": \"https://mirror.openshift.com/pub/cgw/serverless-functions/${VERSION}/func-linux-amd64.tar.gz\"}]) |
   (.spec.template.spec.containers[] | select(.name == \"manager\") | .env[] | select(.name == \"CONSOLE_PLUGIN_IMAGE\") | .value) = \"${CONSOLE_PLUGIN_IMAGE}\"
 " "${MANIFESTS_MANAGER_PATCH}"
 

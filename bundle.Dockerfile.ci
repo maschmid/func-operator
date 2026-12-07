@@ -1,5 +1,6 @@
 ARG GO_RUNTIME=registry.access.redhat.com/ubi9/ubi-minimal@sha256:d235f607e1d6d833f031db107dc42206e4dd4d5aa9142c43d3771fb7f9bea76a
 ARG PYTHON_RUNTIME=registry.access.redhat.com/ubi9/python-311:latest
+ARG FUNC_BINARY_SOURCE_URL=https://github.com/maschmid/func-artifacts/releases/download/ci/func-linux-amd64.tar.gz
 
 # Rewrite the registry references only in the CI build context. The production
 # CSV remains unchanged in the source tree.
@@ -11,8 +12,12 @@ USER 0
 WORKDIR /work
 COPY .tekton/images-mirror-set.yaml /work/.tekton/images-mirror-set.yaml
 COPY hack/openshift/replace-registry-images-with-konflux.py /work/hack/openshift/replace-registry-images-with-konflux.py
+COPY hack/openshift/replace-func-binary-source.py /work/hack/openshift/replace-func-binary-source.py
 COPY bundle/manifests /work/bundle/manifests
 RUN python3 /work/hack/openshift/replace-registry-images-with-konflux.py
+# Point the func binary download at the CI artifacts so CI-built bundles do
+# not depend on the production mirror.
+RUN python3 /work/hack/openshift/replace-func-binary-source.py --url "${FUNC_BINARY_SOURCE_URL}"
 
 FROM $GO_RUNTIME
 

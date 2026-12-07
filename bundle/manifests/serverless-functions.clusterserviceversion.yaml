@@ -29,7 +29,7 @@ metadata:
         }
       ]
     capabilities: Basic Install
-    createdAt: "2026-11-02T18:30:06Z"
+    createdAt: "2026-12-07T17:27:10Z"
     operators.operatorframework.io/builder: operator-sdk-v1.42.2+git
     operators.operatorframework.io/project_layout: go.kubebuilder.io/v4
     console.openshift.io/plugins: '["console-functions-plugin"]'
@@ -420,10 +420,14 @@ spec:
                     env:
                       - name: CONSOLE_PLUGIN_IMAGE
                         value: registry.redhat.io/openshift-serverless-tech-preview/functions-console-plugin-rhel9@sha256:a70221b2bd39ae7a32855cca3b59134c4d6bd0b8814fa014387713bae62d6cb7
+                      - name: FUNC_BINARY_SUBPATH
+                        value: func
                       - name: POD_NAME
                         valueFrom:
                           fieldRef:
                             fieldPath: metadata.name
+                      - name: FUNC_BINARY_SOURCE
+                        value: https://mirror.openshift.com/pub/cgw/serverless-functions/2.0.1/func-linux-amd64.tar.gz
                       - name: WATCH_NAMESPACE
                         valueFrom:
                           fieldRef:
