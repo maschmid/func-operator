@@ -21,11 +21,23 @@ import (
 	"os"
 	"os/exec"
 	"reflect"
+	"regexp"
 	"strings"
 
 	. "github.com/onsi/ginkgo/v2" // nolint:revive,staticcheck
 	"k8s.io/apimachinery/pkg/util/rand"
 )
+
+// credURLPattern matches credentials embedded in URLs (userinfo component),
+// e.g. http://user:password@gitea.example.com/...
+var credURLPattern = regexp.MustCompile(`(?i)([a-z][a-z0-9+.-]*://)[^/@:\s]+:[^@\s]+@`)
+
+// redactCredentials masks credentials embedded in URLs (such as the Gitea
+// username/password git remotes used by e2e tests) so they never appear in
+// test output or log files.
+func redactCredentials(s string) string {
+	return credURLPattern.ReplaceAllString(s, "$1***@")
+}
 
 // Run executes the provided command within this context
 func Run(cmd *exec.Cmd) (string, error) {
@@ -37,11 +49,11 @@ func Run(cmd *exec.Cmd) (string, error) {
 	}
 
 	cmd.Env = append(append(os.Environ(), cmd.Env...), "GO111MODULE=on")
-	command := strings.Join(cmd.Args, " ")
+	command := redactCredentials(strings.Join(cmd.Args, " "))
 	_, _ = fmt.Fprintf(GinkgoWriter, "running: %q\n", command)
 	output, err := cmd.CombinedOutput()
 	if err != nil {
-		return string(output), fmt.Errorf("%q failed with error %q: %w", command, string(output), err)
+		return string(output), fmt.Errorf("%q failed with error %q: %w", command, redactCredentials(string(output)), err)
 	}
 
 	return string(output), nil

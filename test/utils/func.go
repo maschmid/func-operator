@@ -86,7 +86,9 @@ func funcDeployArgs(functionDir string, opts *FuncDeployOptions) []string {
 		args = append(args, "--builder", opts.Builder)
 	}
 
-	if opts.Deployer != "" && opts.Deployer != "knative" {
+	// Always explicit: the default deployer depends on the func build (knative
+	// upstream, raw in the OpenShift build).
+	if opts.Deployer != "" {
 		args = append(args, "--deployer", opts.Deployer)
 	}
 
