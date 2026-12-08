@@ -25,8 +25,17 @@ import (
 	. "github.com/onsi/ginkgo/v2"
 )
 
-// namespace where the project is deployed in
-const namespace = "func-operator-system"
+// namespace where the project is deployed in: func-operator-system for a
+// source deploy (make deploy); set E2E_OPERATOR_NAMESPACE for an operator
+// installed another way, e.g. openshift-operators for an OLM catalog install.
+var namespace = operatorNamespaceFromEnv()
+
+func operatorNamespaceFromEnv() string {
+	if ns := os.Getenv("E2E_OPERATOR_NAMESPACE"); ns != "" {
+		return ns
+	}
+	return "func-operator-system"
+}
 
 // serviceAccountName created for the project
 const serviceAccountName = "func-operator-controller-manager"
