@@ -419,7 +419,7 @@ spec:
                       - /manager
                     env:
                       - name: CONSOLE_PLUGIN_IMAGE
-                        value: registry.redhat.io/openshift-serverless-tech-preview/functions-console-plugin-rhel9@sha256:6172cd5da140b6baf13141fc11a468c89b00f5522ad1b28375d8864014b3464c
+                        value: registry.redhat.io/openshift-serverless-tech-preview/functions-console-plugin-rhel9@sha256:de45f7c8f12ee0cade8e8d90c9a69726006db445a6461561d70475d10c7ac770
                       - name: FUNC_BINARY_SUBPATH
                         value: func
                       - name: POD_NAME
@@ -659,4 +659,4 @@ spec:
     - name: objectbucket-notifications-adapter
       image: registry.redhat.io/openshift-serverless-tech-preview/objectbucket-notifications-adapter-rhel9@sha256:c20380b4f907db4fcc60da40d83a9797228052b6fc19906011006510764d6b4b
     - name: faas-console-plugin
-      image: registry.redhat.io/openshift-serverless-tech-preview/functions-console-plugin-rhel9@sha256:6172cd5da140b6baf13141fc11a468c89b00f5522ad1b28375d8864014b3464c
+      image: registry.redhat.io/openshift-serverless-tech-preview/functions-console-plugin-rhel9@sha256:de45f7c8f12ee0cade8e8d90c9a69726006db445a6461561d70475d10c7ac770
