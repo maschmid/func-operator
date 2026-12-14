@@ -41,6 +41,9 @@ def main() -> None:
     )
     args = parser.parse_args()
 
+    if not args.url:
+        parser.error("--url must not be empty")
+
     if not FUNC_BINARY_SOURCE_ENTRY.search(args.csv.read_text(encoding="utf-8")):
         raise SystemExit(f"error: no FUNC_BINARY_SOURCE env var found in {args.csv}")
 
