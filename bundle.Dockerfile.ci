@@ -5,6 +5,9 @@ ARG FUNC_BINARY_SOURCE_URL=https://github.com/maschmid/func-artifacts/releases/d
 # Rewrite the registry references only in the CI build context. The production
 # CSV remains unchanged in the source tree.
 FROM $PYTHON_RUNTIME AS image-rewriter
+# Args declared before the first FROM are only visible to FROM lines; re-declare
+# the URL here so the rewrite stage can actually use it.
+ARG FUNC_BINARY_SOURCE_URL
 # The UBI Python image runs as a non-root user by default, while files copied
 # into the build stage are root-owned. The rewrite is only a build-time step
 # and needs write access to the copied manifests.
@@ -17,7 +20,7 @@ COPY bundle/manifests /work/bundle/manifests
 RUN python3 /work/hack/openshift/replace-registry-images-with-konflux.py
 # Point the func binary download at the CI artifacts so CI-built bundles do
 # not depend on the production mirror.
-RUN python3 /work/hack/openshift/replace-func-binary-source.py --url "${FUNC_BINARY_SOURCE_URL}"
+RUN python3 /work/hack/openshift/replace-func-binary-source.py --url "${FUNC_BINARY_SOURCE_URL:?FUNC_BINARY_SOURCE_URL must be set}"
 
 FROM $GO_RUNTIME
 
