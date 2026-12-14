@@ -24,6 +24,9 @@ spec:
     value: quay.io/redhat-user-workloads/ocp-serverless-tenant/functions-operator-bundle-ci:{{revision}}
   - name: dockerfile
     value: ./bundle.Dockerfile.ci
+  - name: build-args
+    value:
+    - FUNC_BINARY_SOURCE_URL=https://github.com/maschmid/func-artifacts/releases/download/ci/func-linux-amd64.tar.gz
   pipelineSpec:
     description: |
       This pipeline is ideal for building container images from a Containerfile while maintaining trust after pipeline customization.
