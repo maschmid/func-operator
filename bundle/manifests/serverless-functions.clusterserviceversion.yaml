@@ -29,7 +29,7 @@ metadata:
         }
       ]
     capabilities: Basic Install
-    createdAt: "2026-12-12T11:55:09Z"
+    createdAt: "2026-12-16T17:14:31Z"
     operators.operatorframework.io/builder: operator-sdk-v1.42.2+git
     operators.operatorframework.io/project_layout: go.kubebuilder.io/v4
     console.openshift.io/plugins: '["console-functions-plugin"]'
@@ -233,14 +233,6 @@ spec:
                 - list
                 - update
             - apiGroups:
-                - objectbucket.io
-              resources:
-                - objectbucketclaims
-              verbs:
-                - get
-                - list
-                - watch
-            - apiGroups:
                 - rbac.authorization.k8s.io
               resources:
                 - rolebindings
@@ -266,32 +258,6 @@ spec:
                 - patch
                 - update
                 - watch
-            - apiGroups:
-                - sources.functions.dev
-              resources:
-                - objectbucketsources
-              verbs:
-                - create
-                - delete
-                - get
-                - list
-                - patch
-                - update
-                - watch
-            - apiGroups:
-                - sources.functions.dev
-              resources:
-                - objectbucketsources/finalizers
-              verbs:
-                - update
-            - apiGroups:
-                - sources.functions.dev
-              resources:
-                - objectbucketsources/status
-              verbs:
-                - get
-                - patch
-                - update
             - apiGroups:
                 - tekton.dev
               resources:
@@ -328,19 +294,9 @@ spec:
                 - ""
               resources:
                 - configmaps
-              verbs:
-                - create
-                - get
-                - list
-                - watch
-            - apiGroups:
-                - ""
-              resources:
                 - secrets
               verbs:
                 - get
-                - list
-                - watch
             - apiGroups:
                 - objectbucket.io
               resources:
@@ -594,6 +550,21 @@ spec:
                 - patch
           serviceAccountName: func-operator-controller-manager
         - rules:
+            - apiGroups:
+                - ""
+              resources:
+                - configmaps
+              verbs:
+                - create
+                - get
+                - watch
+            - apiGroups:
+                - ""
+              resources:
+                - secrets
+              verbs:
+                - get
+                - watch
             - apiGroups:
                 - ""
               resources:
